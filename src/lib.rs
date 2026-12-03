@@ -52,7 +52,11 @@ impl Version {
             Some((u, r)) if !u.is_empty() => (u.to_string(), r.to_string()),
             _ => (rest.to_string(), String::new()),
         };
-        Ok(Self { epoch, upstream, revision })
+        Ok(Self {
+            epoch,
+            upstream,
+            revision,
+        })
     }
 }
 
@@ -71,9 +75,18 @@ impl fmt::Display for Version {
 
 /// Compare two version strings per Debian policy.
 pub fn compare(a: &str, b: &str) -> std::cmp::Ordering {
-    let va = Version::parse(a).unwrap_or(Version { epoch: 0, upstream: String::new(), revision: String::new() });
-    let vb = Version::parse(b).unwrap_or(Version { epoch: 0, upstream: String::new(), revision: String::new() });
-    va.epoch.cmp(&vb.epoch)
+    let va = Version::parse(a).unwrap_or(Version {
+        epoch: 0,
+        upstream: String::new(),
+        revision: String::new(),
+    });
+    let vb = Version::parse(b).unwrap_or(Version {
+        epoch: 0,
+        upstream: String::new(),
+        revision: String::new(),
+    });
+    va.epoch
+        .cmp(&vb.epoch)
         .then_with(|| verrevcmp(&va.upstream, &vb.upstream))
         .then_with(|| {
             // Absent revision sorts BEFORE a present one only if upstream equal
@@ -101,31 +114,57 @@ fn verrevcmp(a: &str, b: &str) -> std::cmp::Ordering {
             let ac = if i < a.len() { order(a[i]) } else { END };
             let bc = if j < b.len() { order(b[j]) } else { END };
             if ac != bc {
-                return if ac < bc { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater };
+                return if ac < bc {
+                    std::cmp::Ordering::Less
+                } else {
+                    std::cmp::Ordering::Greater
+                };
             }
             // Same order class: for letters compare ASCII; else equal-ish, advance.
             if i < a.len() && j < b.len() {
                 let (x, y) = (a[i], b[j]);
                 if x.is_ascii_alphabetic() && y.is_ascii_alphabetic() && x != y {
-                    return if x < y { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater };
+                    return if x < y {
+                        std::cmp::Ordering::Less
+                    } else {
+                        std::cmp::Ordering::Greater
+                    };
                 }
             }
             i += 1;
             j += 1;
         }
         // Skip leading zeros in the digit runs.
-        while i < a.len() && a[i] == b'0' { i += 1; }
-        while j < b.len() && b[j] == b'0' { j += 1; }
+        while i < a.len() && a[i] == b'0' {
+            i += 1;
+        }
+        while j < b.len() && b[j] == b'0' {
+            j += 1;
+        }
         // Compare digit runs by length then lexically.
-        let is = i; let js = j;
-        while i < a.len() && a[i].is_ascii_digit() { i += 1; }
-        while j < b.len() && b[j].is_ascii_digit() { j += 1; }
-        let na = &a[is..i]; let nb = &b[js..j];
+        let is = i;
+        let js = j;
+        while i < a.len() && a[i].is_ascii_digit() {
+            i += 1;
+        }
+        while j < b.len() && b[j].is_ascii_digit() {
+            j += 1;
+        }
+        let na = &a[is..i];
+        let nb = &b[js..j];
         if na.len() != nb.len() {
-            return if na.len() < nb.len() { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater };
+            return if na.len() < nb.len() {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Greater
+            };
         }
         if na != nb {
-            return if na < nb { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater };
+            return if na < nb {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Greater
+            };
         }
         if i >= a.len() && j >= b.len() {
             return std::cmp::Ordering::Equal;
@@ -180,8 +219,16 @@ pub fn parse_line(line: &str) -> Option<PkgVersion> {
     let second = parts.next().map(|s| s.trim().to_string());
     // `pkg=ver` means installed==candidate==ver; `pkg=i,c` means installed=i,candidate=c.
     match second {
-        Some(cand) => Some(PkgVersion { name, installed: first.to_string(), candidate: cand }),
-        None => Some(PkgVersion { name, installed: first.to_string(), candidate: first.to_string() }),
+        Some(cand) => Some(PkgVersion {
+            name,
+            installed: first.to_string(),
+            candidate: cand,
+        }),
+        None => Some(PkgVersion {
+            name,
+            installed: first.to_string(),
+            candidate: first.to_string(),
+        }),
     }
 }
 
