@@ -1,6 +1,6 @@
 //! SigmaOS-apt-show-versions — Debian version parsing & comparison.
 //!
-//! Inspired by Debian's `apt-show-versions`: parses `[epoch:]upstream[-revision]`
+//! SigmaOS-native component's `apt-show-versions`: parses `[epoch:]upstream[-revision]`
 //! version strings and orders them per Debian Policy Manual §5.6.3 — the same
 //! ordering `apt`, `dpkg --compare-versions`, and `apt-show-versions` use to
 //! decide which candidate is newer. Also parses `apt-show-versions`-style
