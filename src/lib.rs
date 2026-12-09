@@ -240,7 +240,7 @@ pub fn parse_report(input: &str) -> Vec<PkgVersion> {
 }
 
 /// Rows matching `kind`.
-pub fn by_change<'a>(rows: &'a [PkgVersion], kind: Change) -> Vec<&'a PkgVersion> {
+pub fn by_change(rows: &[PkgVersion], kind: Change) -> Vec<&PkgVersion> {
     rows.iter().filter(|r| r.change() == kind).collect()
 }
 
