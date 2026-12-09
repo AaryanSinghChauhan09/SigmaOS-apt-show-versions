@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-apt-show-versions
 - **Description:** Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp ordering + apt-show-versions report parser.
-- **Implementation:** Rust crate — 2 source file(s), ~437 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~505 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: per-family Debian convention rules in agent status (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** Add change classification matching apt-show-versions -u/-d/-m/-o/-i (2026-12-09)
+- **Working tree:** clean
 
 ## Connection status
 
