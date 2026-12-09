@@ -205,6 +205,53 @@ impl PkgVersion {
             && (self.installed.is_empty()
                 || compare(&self.candidate, &self.installed) == std::cmp::Ordering::Greater)
     }
+
+    /// Change classification, matching `apt-show-versions` report kinds:
+    /// `Upgradeable`, `Downgradable`, `Newest`, `Outdated`, `Introduced`.
+    pub fn change(&self) -> Change {
+        if self.installed.is_empty() {
+            return if self.candidate.is_empty() {
+                Change::None
+            } else {
+                Change::Introduced
+            };
+        }
+        if self.candidate.is_empty() {
+            return Change::Outdated;
+        }
+        match compare(&self.candidate, &self.installed) {
+            std::cmp::Ordering::Greater => Change::Upgradeable,
+            std::cmp::Ordering::Less => Change::Downgradable,
+            std::cmp::Ordering::Equal => Change::Newest,
+        }
+    }
+}
+
+/// `apt-show-versions` report-kind filters (`-u`, `-d`, `-m`, `-o`, `-i`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Change {
+    /// Not installed and no candidate.
+    None,
+    /// Candidate is newer than installed (`-u`).
+    Upgradeable,
+    /// Candidate is older than installed (`-d`).
+    Downgradable,
+    /// Candidate equals installed (`-m`).
+    Newest,
+    /// Installed but no candidate available (`-o`).
+    Outdated,
+    /// Not installed but a candidate exists (`-i`).
+    Introduced,
+}
+
+/// Parse a whole `apt-show-versions` report into rows.
+pub fn parse_report(input: &str) -> Vec<PkgVersion> {
+    input.lines().filter_map(parse_line).collect()
+}
+
+/// Rows matching `kind`.
+pub fn by_change<'a>(rows: &'a [PkgVersion], kind: Change) -> Vec<&'a PkgVersion> {
+    rows.iter().filter(|r| r.change() == kind).collect()
 }
 
 /// Parse an `apt-show-versions` output line: `pkg=ver` or `pkg=inst,cand`.
@@ -303,5 +350,26 @@ mod tests {
         assert_eq!(p2.installed, "2:9.0-1");
         assert_eq!(p2.candidate, "2:9.1-1");
         assert!(p2.upgradable());
+    }
+
+    #[test]
+    fn change_classification() {
+        let rows = parse_report(
+            "upg=1.0,2.0\n\
+             down=2.0,1.0\n\
+             same=1.0\n\
+             outd=1.0,\n\
+             new=,3.0\n",
+        );
+        assert_eq!(rows.len(), 5);
+        assert_eq!(rows[0].change(), Change::Upgradeable);
+        assert_eq!(rows[1].change(), Change::Downgradable);
+        assert_eq!(rows[2].change(), Change::Newest);
+        assert_eq!(rows[3].change(), Change::Outdated);
+        assert_eq!(rows[4].change(), Change::Introduced);
+
+        assert_eq!(by_change(&rows, Change::Upgradeable).len(), 1);
+        assert_eq!(by_change(&rows, Change::Newest).len(), 1);
+        assert_eq!(by_change(&rows, Change::Introduced).len(), 1);
     }
 }
