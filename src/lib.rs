@@ -88,17 +88,7 @@ pub fn compare(a: &str, b: &str) -> std::cmp::Ordering {
     va.epoch
         .cmp(&vb.epoch)
         .then_with(|| verrevcmp(&va.upstream, &vb.upstream))
-        .then_with(|| {
-            // Absent revision sorts BEFORE a present one only if upstream equal
-            // and one is empty; Debian treats missing revision as "0"-less, so
-            // compare non-empty vs empty: empty < non-empty.
-            match (va.revision.is_empty(), vb.revision.is_empty()) {
-                (true, true) => std::cmp::Ordering::Equal,
-                (true, false) => std::cmp::Ordering::Less,
-                (false, true) => std::cmp::Ordering::Greater,
-                (false, false) => verrevcmp(&va.revision, &vb.revision),
-            }
-        })
+        .then_with(|| verrevcmp(&va.revision, &vb.revision))
 }
 
 /// Debian `verrevcmp`: order digit runs numerically, non-digit runs by the
@@ -332,6 +322,8 @@ mod tests {
     fn revision_absent_sorts_first() {
         assert_eq!(compare("1.0", "1.0-1"), Ordering::Less);
         assert_eq!(compare("1.0-2", "1.0-10"), Ordering::Less);
+        // "-0" revision equals absent revision per dpkg --compare-versions.
+        assert_eq!(compare("1.0-0", "1.0"), Ordering::Equal);
     }
 
     #[test]
