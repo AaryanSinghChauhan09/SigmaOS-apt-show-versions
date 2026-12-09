@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-apt-show-versions
 - **Description:** Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp ordering + apt-show-versions report parser.
-- **Implementation:** Rust crate — 2 source file(s), ~429 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~437 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add AI-AGENT-STATUS.md (generated component status + agent rules) (62 minutes ago)
+- **Last commit:** apt-show-versions: digits sort before letters in verrevcmp (2 hours ago)
 - **Working tree:** clean
 
 ## Connection status
