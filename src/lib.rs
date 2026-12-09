@@ -173,11 +173,12 @@ fn verrevcmp(a: &str, b: &str) -> std::cmp::Ordering {
 }
 
 /// Debian order value for a byte in the non-digit phase.
-/// `~` sorts before everything (even end-of-string); letters by ASCII; other
-/// non-digits after letters.
+/// `~` sorts before everything (even end-of-string); digits sort before
+/// letters; letters by ASCII; other non-digits after letters.
 fn order(c: u8) -> i32 {
     match c {
         b'~' => -1,
+        b'0'..=b'9' => 0, // digits sort before letters (dpkg order() = 0)
         b'a'..=b'z' | b'A'..=b'Z' => c as i32,
         _ => c as i32 + 256,
     }
@@ -271,6 +272,13 @@ mod tests {
     #[test]
     fn letters_before_punctuation() {
         assert_eq!(compare("1.0a", "1.0+"), Ordering::Less);
+    }
+
+    #[test]
+    fn digits_sort_before_letters() {
+        // dpkg order(): digit = 0 < letter — 'x1' < 'xb' upstream
+        assert_eq!(compare("1.0x1", "1.0xb"), Ordering::Less);
+        assert_eq!(compare("1.0xb", "1.0x1"), Ordering::Greater);
     }
 
     #[test]
