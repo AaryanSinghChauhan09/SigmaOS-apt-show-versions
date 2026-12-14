@@ -18,20 +18,25 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: apt-show-versions [-u|--upgradable] [--status PATH] [--lists DIR]\n\
+const USAGE: &str = "usage: apt-show-versions [-u|--upgradable] [--status PATH] [--lists DIR]\n\
          \n\
          Reports `name=installed[,candidate]` for every installed package.\n\
-         Without --lists, candidate equals installed."
-    );
+         Without --lists, candidate equals installed.";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let mut upgradable_only = false;
     let mut status_path = std::env::var("SIGMAOS_DPKG_STATUS")
