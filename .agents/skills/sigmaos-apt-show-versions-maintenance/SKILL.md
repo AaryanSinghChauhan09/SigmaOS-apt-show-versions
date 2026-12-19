@@ -1,6 +1,6 @@
 ---
 name: sigmaos-apt-show-versions-maintenance
-description: Maintain SigmaOS-apt-show-versions (system): Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp ordering + apt-show-versions report parser.
+description: "Maintain SigmaOS-apt-show-versions (system): Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp ordering + apt-show-versions report parser."
 ---
 
 # SigmaOS-apt-show-versions Maintenance & Parity Skill
