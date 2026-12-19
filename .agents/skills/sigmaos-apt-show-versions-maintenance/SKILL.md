@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-apt-show-versions` code, manifests, t
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `component`
 - **Depends On:** None declared
-- **Test Evidence:** Compiles and passes AAA unit tests
+- **Test Evidence:** Compiles and passes AAA unit tests; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-apt-show-versions` (never `/usr/bin/apt-show-versions`, archive collision)
 - **Next Milestone:** Hardware and runtime integration
 
 ## 2. Source of Truth
