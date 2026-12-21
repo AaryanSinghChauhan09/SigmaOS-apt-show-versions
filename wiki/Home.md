@@ -4,7 +4,7 @@ Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp order
 
 ## Overview
 
-`SigmaOS-apt-show-versions` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-apt-show-versions` — Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp ordering + apt-show-versions report parser. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
