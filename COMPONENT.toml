@@ -7,7 +7,7 @@ description = "Debian [epoch:]upstream[-revision] version parser + policy-exact 
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["apt-show-versions", "sigmaos-apt-show-versions"]
 depends_on = []
 
 [maturity]
