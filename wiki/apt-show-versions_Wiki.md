@@ -4,7 +4,7 @@ Debian [epoch:]upstream[-revision] version parser + policy-exact verrevcmp order
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `apt-show-versions`, `sigmaos-apt-show-versions`
 - **Maturity:** Implemented
 - **Language:** rust
 
