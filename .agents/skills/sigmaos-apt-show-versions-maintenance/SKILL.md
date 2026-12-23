@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-apt-show-versions` code, tests, manif
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "component" |
+| **Provides** | "apt-show-versions", "sigmaos-apt-show-versions" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
